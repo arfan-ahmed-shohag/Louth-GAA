@@ -13,6 +13,9 @@
 # testing
 /coverage
 
+# made by scripts/optimize-images.mjs
+/public/optimized/
+
 # next.js
 /.next/
 /out/
