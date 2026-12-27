@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
-import { Anton, Karla } from "next/font/google";
+import { Anton, Archivo, Karla } from "next/font/google";
+import { BackToTop } from "@/components/back-to-top";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { PartnersStrip } from "@/components/partners-strip";
 import "./globals.css";
+
+/** Wide surname on the player cards. */
+const wide = Archivo({
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
+  variable: "--font-surname",
+});
 
 const heading = Anton({
   weight: "400",
@@ -26,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en-IE"
-      className={`${heading.variable} ${body.variable} antialiased`}
+      className={`${heading.variable} ${body.variable} ${wide.variable} antialiased`}
     >
       <body className="flex min-h-dvh flex-col font-sans">
         <a
@@ -41,6 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <PartnersStrip />
         <Footer />
+        <BackToTop />
       </body>
     </html>
   );

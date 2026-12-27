@@ -44,7 +44,7 @@ export function Footer() {
         </div>
       </div>
       <div className="on-dark bg-brand text-sm text-white">
-        <div className="wrap flex flex-col gap-4 py-5 md:flex-row md:justify-between">
+        <div className="wrap flex flex-col gap-4 pt-5 pb-20 md:flex-row md:justify-between lg:pb-5">
           <p>© 2026 Louth GAA. All rights reserved.</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {legalLinks.map((link) => (
