@@ -4,23 +4,25 @@ import { BackToTop } from "@/components/back-to-top";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { PartnersStrip } from "@/components/partners-strip";
+import { WarmPages } from "@/components/warm-pages";
 import "./globals.css";
 
-/** Wide surname on the player cards. */
+/** Wide surname on the player cards. Only squad pages need it. */
 const wide = Archivo({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   axes: ["wdth"],
+  preload: false,
   variable: "--font-surname",
 });
 
 const heading = Anton({
   weight: "400",
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   variable: "--font-heading",
 });
 
 const body = Karla({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   variable: "--font-body",
 });
 
@@ -50,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <PartnersStrip />
         <Footer />
         <BackToTop />
+        <WarmPages />
       </body>
     </html>
   );

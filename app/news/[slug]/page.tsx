@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ChevronLeft } from "@/components/icons";
 import { articles, formatNewsDate } from "@/data/news";
+import { blur } from "@/lib/blur";
+import { sizes } from "@/lib/image-sizes";
 
 type Props = PageProps<"/news/[slug]">;
 
@@ -51,7 +53,8 @@ async function ArticleBody({ params }: Props) {
             alt=""
             width={1600}
             height={900}
-            sizes="(min-width: 1024px) 88vw, 100vw"
+            sizes={sizes.article}
+            {...blur(article.image)}
             loading="eager"
             className="aspect-video w-full lg:aspect-[21/9] object-cover object-[50%_30%]"
           />

@@ -17,6 +17,7 @@ import { MatchRow } from "./match-row";
 import { PageHero } from "./page-hero";
 import { Pills } from "./pills";
 import { Select } from "./select";
+import { heroes } from "@/data/heroes";
 
 const codes = [
   { value: "football", label: "Inter-County Football" },
@@ -57,7 +58,7 @@ export function MatchView({ initial }: { initial: View }) {
 
   return (
     <>
-      <PageHero title="Fixtures & Results" image="/images/site/league-night.jpg">
+      <PageHero title="Fixtures & Results" {...heroes["/fixtures-results"]}>
         <Pills label="Code" options={codes} value={code} onChange={setCode} />
       </PageHero>
       <section aria-label="Matches" className="bg-mist pb-14 lg:pb-20">

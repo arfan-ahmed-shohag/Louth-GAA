@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PageHero } from "@/components/page-hero";
 import { teams, type Player } from "@/data/teams";
+import { sizes } from "@/lib/image-sizes";
 
 type Props = PageProps<"/teams/[slug]">;
 
@@ -30,7 +31,7 @@ function PlayerCard({ player: p }: { player: Player }) {
           src={p.image}
           alt=""
           fill
-          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+          sizes={sizes.player}
           className="-z-20 object-cover object-top"
         />
       ) : (

@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { teams } from "@/data/teams";
 import { ArrowRight } from "./icons";
+import { blur } from "@/lib/blur";
+import { sizes } from "@/lib/image-sizes";
 
 /** Shared by the header menu and the Teams page. */
 export function TeamCards({ onNavigate }: { onNavigate?: () => void }) {
@@ -18,7 +20,8 @@ export function TeamCards({ onNavigate }: { onNavigate?: () => void }) {
               src={team.image}
               alt=""
               fill
-              sizes="(min-width: 640px) 33vw, 100vw"
+              sizes={sizes.teamCard}
+              {...blur(team.image)}
               className="object-cover object-[50%_30%] transition-transform duration-500 group-hover:scale-105"
             />
             <span className="absolute inset-0 bg-linear-to-t from-night via-night/50 via-30% to-transparent to-65%" />

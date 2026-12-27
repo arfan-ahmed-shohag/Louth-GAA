@@ -1,6 +1,6 @@
 // Makes a WebP copy of every photo and crest in each width next/image asks for.
 // Runs before `next build`, so the server never has to resize while a visitor waits.
-import { copyFile, mkdir, readdir, rm } from "node:fs/promises";
+import { copyFile, mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { availableParallelism } from "node:os";
 import path from "node:path";
 import sharp from "sharp";
@@ -17,6 +17,15 @@ for (const folder of folders) {
     }
   }
 }
+
+// Tiny previews shown while a large photo loads. This file is in git, so `pnpm dev` has it too.
+const previews = {};
+for (const file of files.map((f) => f.replaceAll("\\", "/")).sort()) {
+  if (!/^images\/(news|site)\//.test(file)) continue;
+  const tiny = await sharp(`public/${file}`).resize({ width: 10 }).webp({ quality: 40 }).toBuffer();
+  previews[`/${file}`] = `data:image/webp;base64,${tiny.toString("base64")}`;
+}
+await writeFile("lib/blur.json", `${JSON.stringify(previews, null, 2)}\n`);
 
 await rm(out, { recursive: true, force: true });
 

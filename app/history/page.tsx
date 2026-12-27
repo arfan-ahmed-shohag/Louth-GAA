@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
+import { heroes } from "@/data/heroes";
 
 export const metadata: Metadata = { title: "History" };
 
@@ -22,7 +23,7 @@ const cards = [
 export default function HistoryPage() {
   return (
     <>
-      <PageHero title="History" image="/images/site/mulroy-croker.jpg" />
+      <PageHero title="History" {...heroes["/history"]} />
       <section aria-label="Explore" className="bg-mist py-12 lg:py-20">
         <ul className="wrap grid gap-6 md:grid-cols-2 lg:gap-8">
           {cards.map((c) => (

@@ -9,6 +9,9 @@ import { CloseIcon, SearchIcon } from "./icons";
 import { PageHero } from "./page-hero";
 import { Pills } from "./pills";
 import { Select } from "./select";
+import { heroes } from "@/data/heroes";
+import { blur } from "@/lib/blur";
+import { sizes } from "@/lib/image-sizes";
 
 type Filter = "All News" | NewsCategory;
 
@@ -50,7 +53,7 @@ export function NewsView({
 
   return (
     <>
-      <PageHero title="Latest News" image="/images/site/leinster-2025-lift.jpg">
+      <PageHero title="Latest News" {...heroes["/news"]}>
         <Pills label="News category" options={options} value={category} onChange={onCategory} />
       </PageHero>
       <section aria-label="Articles" className="py-10 lg:bg-mist lg:py-14">
@@ -101,7 +104,8 @@ export function NewsView({
                       src={a.image}
                       alt=""
                       fill
-                      sizes={i === 0 ? "(min-width: 1024px) 45vw, 100vw" : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"}
+                      sizes={i === 0 ? sizes.newsLead : sizes.newsCard}
+                      {...blur(a.image)}
                       loading={i === 0 ? "eager" : "lazy"}
                       className="object-cover object-[50%_30%] transition-transform duration-500 group-hover:scale-105"
                     />

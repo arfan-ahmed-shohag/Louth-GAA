@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/page-hero";
 import { contact } from "@/data/site";
+import { heroes } from "@/data/heroes";
 
 export const metadata: Metadata = { title: "Contact" };
 
@@ -10,7 +11,7 @@ const link = "break-all underline hover:text-brand";
 export default function ContactPage() {
   return (
     <>
-      <PageHero title="Contact" image="/images/site/darver.jpg" focus={60} />
+      <PageHero title="Contact" {...heroes["/contact"]} />
       <section aria-label="Contact details" className="bg-mist py-12 lg:py-16">
         <div className="wrap grid gap-6 md:grid-cols-3">
           <div className={card}>

@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { ExternalIcon } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
 import { resources } from "@/data/site";
+import { heroes } from "@/data/heroes";
 
 export const metadata: Metadata = { title: "Resources" };
 
 export default function ResourcesPage() {
   return (
     <>
-      <PageHero title="Resources" image="/images/site/ball-hurley.jpg" />
+      <PageHero title="Resources" {...heroes["/resources"]} />
       <section aria-label="Resources" className="bg-mist py-12 lg:py-16">
         <ul className="wrap grid gap-6 md:grid-cols-2">
           {resources.map((r) => (

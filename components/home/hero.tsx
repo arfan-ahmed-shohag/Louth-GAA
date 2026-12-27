@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { formatNewsDate, type Article } from "@/data/news";
 import { ArrowRight, ChevronLeft, ChevronRight } from "../icons";
+import { blur } from "@/lib/blur";
+import { sizes } from "@/lib/image-sizes";
 
 const arrow =
   "hidden size-11 shrink-0 place-items-center self-center bg-brand text-white transition-colors hover:bg-brand-dark md:grid";
@@ -36,7 +38,8 @@ export function Hero({ articles }: { articles: Article[] }) {
           src={a.image}
           alt=""
           fill
-          sizes="100vw"
+          sizes={sizes.full}
+          {...blur(a.image)}
           loading="eager"
           fetchPriority={i === 0 ? "high" : "low"}
           style={{ "--focus": a.phoneFocus, "--zoom": a.phoneZoom } as React.CSSProperties}

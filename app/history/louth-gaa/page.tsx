@@ -3,13 +3,14 @@ import { EraSlider } from "@/components/era-slider";
 import { ChevronDown } from "@/components/icons";
 import { PageHero } from "@/components/page-hero";
 import { eras } from "@/data/history";
+import { heroes } from "@/data/heroes";
 
 export const metadata: Metadata = { title: "Louth GAA through the decades" };
 
 export default function LouthHistoryPage() {
   return (
     <>
-      <PageHero title="Louth GAA through the decades" image="/images/site/leinster-2025-players.jpg" />
+      <PageHero title="Louth GAA through the decades" {...heroes["/history/louth-gaa"]} />
       <section aria-label="Timeline" className="bg-mist py-12 lg:py-16">
         <div className="wrap space-y-4">
           {eras.map((era, i) => (

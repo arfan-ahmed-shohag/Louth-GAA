@@ -3,6 +3,7 @@ import { ButtonLink } from "@/components/button-link";
 import { PageHero } from "@/components/page-hero";
 import { PartnerLogo } from "@/components/partner-logo";
 import { kitSponsor, officialPartners, officialSponsor } from "@/data/partners";
+import { heroes } from "@/data/heroes";
 
 export const metadata: Metadata = { title: "Partners & Sponsors" };
 
@@ -11,7 +12,7 @@ const title = "heading text-center text-3xl lg:text-4xl";
 export default function PartnersPage() {
   return (
     <>
-      <PageHero title="Partners & Sponsors" image="/images/site/bus.jpg" focus={55}>
+      <PageHero title="Partners & Sponsors" {...heroes["/partners"]}>
         <ButtonLink href="/become-a-sponsor">Become a Sponsor</ButtonLink>
       </PageHero>
       <section aria-labelledby="sponsors" className="py-14 lg:py-20">

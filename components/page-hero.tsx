@@ -1,5 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { blur } from "@/lib/blur";
+import { sizes } from "@/lib/image-sizes";
 
 export function PageHero({
   title,
@@ -21,7 +23,9 @@ export function PageHero({
         src={image}
         alt=""
         fill
-        sizes="100vw"
+        sizes={sizes.full}
+        {...blur(image)}
+        decoding="sync"
         loading="eager"
         fetchPriority="high"
         style={{ objectPosition: `50% ${focus}%` }}

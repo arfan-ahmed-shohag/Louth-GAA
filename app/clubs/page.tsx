@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { ClubDirectory } from "@/components/club-directory";
 import { PageHero } from "@/components/page-hero";
+import { heroes } from "@/data/heroes";
 
 export const metadata: Metadata = { title: "Clubs" };
 
 export default function ClubsPage() {
   return (
     <>
-      <PageHero title="Clubs" image="/images/news/st-mochtas-semi.jpg" focus={52} />
+      <PageHero title="Clubs" {...heroes["/clubs"]} />
       <section aria-label="Club directory" className="bg-mist py-10 lg:py-14">
         <div className="wrap">
           <ClubDirectory />

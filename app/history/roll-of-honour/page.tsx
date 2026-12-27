@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/page-hero";
 import { footballHonours, hurlingHonours, type Honour } from "@/data/history";
+import { heroes } from "@/data/heroes";
 
 export const metadata: Metadata = { title: "Inter-County Roll of Honour" };
 
@@ -31,7 +32,7 @@ function Honours({ title, honours }: { title: string; honours: Honour[] }) {
 export default function RollOfHonourPage() {
   return (
     <>
-      <PageHero title="Inter-County Roll of Honour" image="/images/site/mulroy-croker.jpg" />
+      <PageHero title="Inter-County Roll of Honour" {...heroes["/history/roll-of-honour"]} />
       <div className="bg-mist py-12 lg:py-16">
         <div className="wrap grid items-start gap-14 lg:grid-cols-2 lg:gap-8">
           <Honours title="Football" honours={footballHonours} />
