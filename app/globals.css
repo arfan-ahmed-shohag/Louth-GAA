@@ -34,6 +34,7 @@
 @theme inline {
   --font-sans: var(--font-body);
   --font-display: var(--font-heading);
+  --font-wide: var(--font-surname);
 }
 
 @layer base {
@@ -65,12 +66,12 @@
 }
 
 /* The one page container. Header, hero and every section share its edges
-   (116px gutter at 1905px). For narrow text, nest a max-w-* element inside. */
+   (116px gutter at 1905px, 32px on phones). For narrow text, nest a max-w-* element inside. */
 @utility wrap {
   width: 100%;
   max-width: 120rem;
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding-inline: 2rem;
 
   @media (width >= 64rem) {
     padding-inline: clamp(1.5rem, 6.1vw, 7.25rem);
@@ -84,6 +85,72 @@
     linear-gradient(118deg, transparent 72%, --alpha(var(--color-brand-deep) / 45%) 72.05%),
     linear-gradient(74deg, transparent 80%, --alpha(var(--color-brand) / 45%) 80.05%),
     linear-gradient(161deg, --alpha(var(--color-brand-deep) / 75%) 34%, transparent 34.05%);
+}
+
+/* A select whose open list follows the site design. Browsers without
+   base-select support show their own list instead. */
+@utility dropdown {
+  appearance: none;
+
+  @supports (appearance: base-select) {
+    &,
+    &::picker(select) {
+      appearance: base-select;
+    }
+
+    & {
+      align-items: center;
+    }
+
+    &::picker-icon {
+      display: none;
+    }
+
+    &::picker(select) {
+      width: anchor-size(width);
+      margin-top: 0.25rem;
+      padding: 0;
+      border: 0;
+      border-top: 3px solid var(--color-brand);
+      background: var(--color-white);
+      color: var(--color-ink);
+      box-shadow: var(--shadow-panel);
+    }
+
+    & option {
+      min-height: 2.75rem;
+      padding: 0.5rem 1rem;
+      border-bottom: 1px solid var(--color-line);
+      font-weight: 500;
+      white-space: normal;
+      cursor: pointer;
+    }
+
+    & option:last-child {
+      border-bottom: 0;
+    }
+
+    & option::checkmark {
+      display: none;
+    }
+
+    & option:hover,
+    & option:focus-visible {
+      outline: none;
+      background: var(--color-mist);
+      color: var(--color-brand);
+    }
+
+    & option:checked {
+      background: var(--color-brand);
+      color: var(--color-white);
+    }
+  }
+}
+
+/* Player surnames use the widest cut of Archivo. */
+@utility font-wide {
+  font-stretch: 125%;
 }
 
 @utility heading {

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { contact } from "@/data/site";
+import { ChevronDown } from "./icons";
 
 const field = "mt-1.5 w-full border border-line bg-white px-4";
 
@@ -55,12 +56,15 @@ export function SponsorForm() {
       ))}
       <label className="font-bold sm:col-span-2">
         What are you interested in?
-        <select name="interest" className={`${field} h-12 font-normal`}>
-          <option>Official partner</option>
-          <option>Competition sponsor</option>
-          <option>Match day or programme advertising</option>
-          <option>Something else</option>
-        </select>
+        <span className="relative block">
+          <select name="interest" className={`dropdown ${field} h-12 font-normal`}>
+            <option>Official partner</option>
+            <option>Competition sponsor</option>
+            <option>Match day or programme advertising</option>
+            <option>Something else</option>
+          </select>
+          <ChevronDown className="pointer-events-none absolute right-4 bottom-4 size-4" />
+        </span>
       </label>
       <label className="font-bold sm:col-span-2">
         Message
