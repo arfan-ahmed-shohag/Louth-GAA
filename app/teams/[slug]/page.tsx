@@ -20,37 +20,48 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: (await getTeam(params)).name };
 }
 
+/** Photo fading into a dark base, with the name on top. */
 function PlayerCard({ player: p }: { player: Player }) {
+  const [first, ...rest] = p.name.split(" ");
   return (
-    <article className="h-full border-b-4 border-brand bg-white shadow-card">
+    <article className="relative isolate flex aspect-[5/7] flex-col justify-end overflow-hidden bg-white text-white shadow-card">
       {p.image ? (
-        <div className="relative aspect-[454/592]">
+        <Image
+          src={p.image}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+          className="-z-20 object-cover object-top"
+        />
+      ) : (
+        <div className="absolute inset-0 -z-20 grid justify-items-center bg-linear-to-b from-brand to-brand-dark pt-[18%]">
           <Image
-            src={p.image}
-            alt={p.name}
-            fill
-            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
-            className="object-cover object-top"
+            src="/crests/louth-white.png"
+            alt=""
+            width={287}
+            height={315}
+            className="h-auto w-1/2"
           />
         </div>
-      ) : (
-        p.number && (
-          <div className="on-dark relative grid aspect-[5/4] place-items-center overflow-hidden bg-linear-to-br from-brand to-brand-deep">
-            <Image
-              src="/crests/louth-white.png"
-              alt=""
-              width={287}
-              height={315}
-              className="absolute -right-6 -bottom-8 h-4/5 w-auto opacity-15"
-            />
-            <span className="heading relative text-6xl text-white lg:text-7xl">{p.number}</span>
-          </div>
-        )
       )}
-      <div className="p-4 lg:p-5">
-        <h3 className="text-lg leading-tight font-bold lg:text-xl">{p.name}</h3>
-        <p className="mt-1 text-sm text-muted">{p.club}</p>
-        {p.captain && <p className="mt-2 text-sm font-bold text-brand">Captain</p>}
+      <div className="absolute inset-0 -z-10 bg-linear-to-t from-night from-34% to-transparent to-62% lg:from-26% lg:to-50%" />
+      <div className="p-3 sm:p-4 lg:p-5">
+        {p.number && <p className="heading text-3xl drop-shadow-lg lg:text-5xl">{p.number}</p>}
+        <h3 className="mt-1.5">
+          <span className="block text-sm lg:text-lg">{first} </span>
+          <span className="block font-wide text-base leading-tight font-extrabold break-words sm:text-lg lg:text-2xl">
+            {rest.join(" ")}
+            {p.captain && (
+              <>
+                {" "}
+                <abbr title="Captain" className="no-underline">
+                  (C)
+                </abbr>
+              </>
+            )}
+          </span>
+        </h3>
+        <p className="mt-1 text-xs font-bold text-brand-bright lg:text-sm">{p.club}</p>
       </div>
     </article>
   );
