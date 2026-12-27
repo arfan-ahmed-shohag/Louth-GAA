@@ -27,7 +27,7 @@ After adding a dynamic route, run `pnpm dev` or `pnpm build` once so `PageProps<
 3. **One width everywhere.** Every section uses the `wrap` utility, which lines up with the header (116px each side at 1905px, 32px on phones). Do not put `max-w-*` on a section. Split wide text into columns instead.
 4. **Four cards per row on desktop** for news and squads. Clubs are five on desktop and two on phones, as the client asked.
 5. **Real photos only.** No drawn placeholders, and never name a person in a photo unless the source names them.
-6. **Hero photos at least 1366px wide, ideally 2400px.** Check sharpness at full size too: some phone photos are large but smeared. Page heroes run the full window width, so smaller files look blurry. Set `focus` on `PageHero` (0 top, 100 bottom) so heads are not cut off. `images/history/` holds small copies for cards and galleries only.
+6. **Hero photos at least 1366px wide, ideally 2400px.** Check sharpness at full size too: some phone photos are large but smeared. Page heroes run the full window width, so smaller files look blurry. Set `focus` in `data/heroes.ts` (0 top, 100 bottom) so heads are not cut off. `images/history/` holds small copies for cards and galleries only.
 7. **No dead links.** If something has no destination, leave it out.
 8. Read the guide in `node_modules/next/dist/docs/` before using a Next.js API. This version differs from older ones.
 
@@ -43,6 +43,10 @@ After adding a dynamic route, run `pnpm dev` or `pnpm build` once so `PageProps<
 | `components/back-to-top.tsx` | Floating button, phones only |
 | `components/page-hero.tsx` | Photo and title at the top of inner pages |
 | `scripts/optimize-images.mjs`, `lib/image-loader.ts`, `lib/image-widths.mjs` | `pnpm build` first makes a WebP copy of every photo and crest in every width, in `public/optimized/` (not in git). The server never resizes images, because that took up to 11 seconds on Render. Add photos as normal `.jpg` or `.png` files in `public/images`, `crests` or `partners`; a new folder must be added to the script and to `next.config.ts`. Always build with `pnpm build`, not `next build` |
+| `components/warm-pages.tsx`, `lib/warm-list.ts` | After the first page loads, fetches the other pages and their first photos in the background (about 2.5 MB on a desktop), so later pages open at once. News articles are fetched when a visitor points at their link. Off when saving data, on slow connections and in `pnpm dev`. Add new pages to `warm-list.ts` |
+| `data/heroes.ts` | Photo and `focus` for each page title, used by the pages and by `warm-list.ts` |
+| `lib/image-sizes.ts` | `sizes` values shared by the pages and `warm-list.ts`. If they differ, photos download twice |
+| `lib/blur.ts`, `lib/blur.json` | Tiny blurred previews shown while a photo loads. `blur.json` is written by `pnpm build`; commit it when photos change |
 | `components/match-row.tsx` | One fixture or result |
 | `components/news-browser.tsx`, `match-browser.tsx`, `club-directory.tsx` | Filters, tabs, club popup |
 | `Dockerfile`, `compose.yaml` | Production image. `BUILD_STANDALONE` switches on standalone output in `next.config.ts`, only in Docker |
@@ -106,6 +110,7 @@ louthgaa.ie blocks automated requests, so its pages and photos were read from Wa
 
 ## Change log
 
+- **2026-12-27** Other pages and their photos are fetched in the background. Blurred previews added. Fewer fonts loaded up front.
 - **2026-12-27** Images are now made in all sizes at build time, for faster loading. New photo on Clubs. Eleven photos saved again from their larger originals. Page heroes reframed so heads and lettering are not cut off.
 - **2026-12-27** Blurry hero photos on Latest News, Become a Sponsor and Louth GAA through the decades replaced with larger ones.
 - **2026-12-27** Docker setup added.
