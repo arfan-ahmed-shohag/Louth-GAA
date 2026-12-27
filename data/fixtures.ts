@@ -24,7 +24,7 @@ export type Match = {
 
 const counties = [
   "Louth", "Armagh", "Cavan", "Cork", "Derry", "Donegal", "Down", "Dublin", "Fermanagh",
-  "Kildare", "Mayo", "Meath", "Monaghan", "Offaly", "Roscommon", "Sligo",
+  "Kildare", "Longford", "Mayo", "Meath", "Monaghan", "Offaly", "Roscommon", "Sligo",
   "Tyrone", "Westmeath", "Wexford", "Wicklow",
 ];
 
@@ -41,7 +41,13 @@ const league = {
   grade: "Senior",
 } as const;
 
-/** Louth's 2027 league matches, in date order. Sources are listed in CLAUDE.md. */
+const hurlingLeague = {
+  code: "hurling",
+  competition: "Allianz National Hurling League, Division 3",
+  grade: "Senior",
+} as const;
+
+/** Louth's 2027 league matches. Football comes first: the homepage shows the first four. Sources are listed in CLAUDE.md. */
 export const fixtures = [
   {
     id: "louth-dublin",
@@ -112,6 +118,66 @@ export const fixtures = [
     home: "Derry",
     away: "Louth",
     venue: "Find Insurance Owenbeg, Derry",
+  },
+  {
+    id: "hurling-roscommon-louth",
+    dateTime: "2027-01-23T14:00",
+    time: "14:00",
+    ...hurlingLeague,
+    round: "Round 1",
+    home: "Roscommon",
+    away: "Louth",
+    venue: "King & Moffatt Dr Hyde Park, Roscommon",
+  },
+  {
+    id: "hurling-louth-longford",
+    dateTime: "2027-01-30T14:00",
+    time: "14:00",
+    ...hurlingLeague,
+    round: "Round 2",
+    home: "Louth",
+    away: "Longford",
+    venue: "Louth GAA Training Centre, Darver",
+  },
+  {
+    id: "hurling-mayo-louth",
+    dateTime: "2027-02-07T14:00",
+    time: "14:00",
+    ...hurlingLeague,
+    round: "Round 3",
+    home: "Mayo",
+    away: "Louth",
+    venue: "Hastings Insurance MacHale Park, Castlebar",
+  },
+  {
+    id: "hurling-louth-sligo",
+    dateTime: "2027-02-21T14:00",
+    time: "14:00",
+    ...hurlingLeague,
+    round: "Round 4",
+    home: "Louth",
+    away: "Sligo",
+    venue: "Louth GAA Training Centre, Darver",
+  },
+  {
+    id: "hurling-tyrone-louth",
+    dateTime: "2027-02-28T14:00",
+    time: "14:00",
+    ...hurlingLeague,
+    round: "Round 5",
+    home: "Tyrone",
+    away: "Louth",
+    venue: "Garvaghey",
+  },
+  {
+    id: "hurling-louth-derry",
+    dateTime: "2027-03-06T14:00",
+    time: "14:00",
+    ...hurlingLeague,
+    round: "Round 6",
+    home: "Louth",
+    away: "Derry",
+    venue: "Louth GAA Training Centre, Darver",
   },
 ] satisfies Match[];
 
