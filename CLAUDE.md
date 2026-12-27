@@ -15,6 +15,7 @@ pnpm dev                # http://localhost:3000
 pnpm lint               # also fails on hard-coded colours
 pnpm exec tsc --noEmit
 pnpm build
+docker compose up --build   # production build in Docker, PORT=8080 to change the port
 ```
 
 After adding a dynamic route, run `pnpm dev` or `pnpm build` once so `PageProps<"/route/[slug]">` gets its types.
@@ -22,8 +23,8 @@ After adding a dynamic route, run `pnpm dev` or `pnpm build` once so `PageProps<
 ## Rules
 
 1. **Colours live in `app/globals.css` only.** Tailwind's stock palette is off, so `bg-red-500` does nothing. Use `brand`, `brand-bright`, `brand-dark`, `brand-deep`, `night`, `ink`, `muted`, `mist`, `line`, `white`. ESLint rejects hex, rgb, hsl and oklch values in `.ts` and `.tsx`.
-2. **Client colours are red and white.** The client asked for no yellow and no Brentford maroon. The top bar uses our own dark red, `night`.
-3. **One width everywhere.** Every section uses the `wrap` utility, which lines up with the header (116px each side at 1905px). Do not put `max-w-*` on a section. Split wide text into columns instead.
+2. **Client colours are red and white.** The client asked for no yellow and no Brentford maroon. Dark areas use our own dark red, `night`.
+3. **One width everywhere.** Every section uses the `wrap` utility, which lines up with the header (116px each side at 1905px, 32px on phones). Do not put `max-w-*` on a section. Split wide text into columns instead.
 4. **Four cards per row on desktop** for news and squads. Clubs are five on desktop and two on phones, as the client asked.
 5. **Real photos only.** No drawn placeholders, and never name a person in a photo unless the source names them.
 6. **No dead links.** If something has no destination, leave it out.
@@ -33,15 +34,18 @@ After adding a dynamic route, run `pnpm dev` or `pnpm build` once so `PageProps<
 
 | Path | What |
 |---|---|
-| `app/globals.css` | Colours, shadows, `wrap`, `heading`, `match-bar`, `crest-cut` |
-| `app/layout.tsx` | Fonts (Anton headings, Karla text), header, partner strip, footer |
-| `components/header.tsx` | Dark top bar, white menu (sticky), red next-match bar, Teams menu, search, side menu |
-| `components/home/` | Homepage sections. The hero moves to the next story every 6 seconds (`--animate-story` in `globals.css`) |
+| `app/globals.css` | Colours, shadows, `wrap`, `heading`, `match-bar`, `crest-cut`, `dropdown` (put it on every `<select>`) |
+| `app/layout.tsx` | Fonts (Anton headings, Karla text, Archivo for player surnames), header, partner strip, footer |
+| `app/favicon.ico`, `icon.png`, `apple-icon.png` | The official red and gold crest, unchanged (`public/crests/louth.png`). Keep the original logo here, not a recoloured one. Replace all three together |
+| `components/header.tsx` | White menu (sticky on desktop only), red next-match bar, Teams menu, search, side menu. The dark top bar was removed on request; its links sit at the bottom of the side menu |
+| `components/home/` | Homepage sections. The hero moves to the next story every 6 seconds (`--animate-story` in `globals.css`). On phones it shows one card and swipes |
+| `components/back-to-top.tsx` | Floating button, phones only |
 | `components/page-hero.tsx` | Photo and title at the top of inner pages |
 | `components/match-row.tsx` | One fixture or result |
 | `components/news-browser.tsx`, `match-browser.tsx`, `club-directory.tsx` | Filters, tabs, club popup |
+| `Dockerfile`, `compose.yaml` | Production image. `BUILD_STANDALONE` switches on standalone output in `next.config.ts`, only in Docker |
 | `data/site.ts` | Menus, footer, contact details, resources |
-| `data/news.ts` | Articles. `featured: true` puts one in the homepage hero |
+| `data/news.ts` | Articles: `summary`, `facts` (side panel), `body` (paragraphs and `{ heading }`), optional `lineup`. Use only facts a report gives, and never invent quotes. `featured: true` puts one in the homepage hero, and `phoneFocus` centres its player on phones and `phoneZoom` trims empty space above |
 | `data/fixtures.ts` | Fixtures, results, tables, crest lookup. The first fixture feeds the next-match bar |
 | `data/teams.ts`, `clubs.ts`, `partners.ts`, `history.ts` | Squads, clubs, sponsors, history and honours |
 
@@ -53,9 +57,9 @@ Links that open a filtered view: `/news?category=Club`, `/fixtures-results?view=
 
 | Part | Reference |
 |---|---|
-| Header, hero, news page | Brentford FC. The header must match it exactly in layout and size |
+| Header, hero, news page | Brentford FC, on desktop and on phones. Layout and sizes must match exactly, except the top bar, which is left out. Phone styles are the unprefixed classes, desktop starts at `lg:` |
 | Fixture rows | St Kilda |
-| Squad grid | Shelbourne |
+| Player cards | Shelbourne: photo fading into a dark base, squad number, first name, wide surname, small red line. Ours shows the club there, and "(C)" for the captain |
 
 ## Next.js notes for this project
 
@@ -74,6 +78,8 @@ louthgaa.ie blocks automated requests, so its pages and photos were read from Wa
 | News wording | Written for this site from those reports |
 | Senior football squad and headshots | @officiallouthgaa on Instagram, 2026 panel post (photos: Sportsfile) |
 | U20 squad and headshots | @louthgaa on X, 6 May 2026 (photos credited there to @cul7) |
+| Senior football numbers | Team named for the All-Ireland semi-final v Mayo, 11 July 2026 (the42.ie). GAA numbers change per match |
+| U20 numbers | @louthgaa team sheet on X v Dublin, 1 April 2026 |
 | Hurling squad | Louth GAA team sheet v Sligo, 18 April 2026. No headshots found, so cards show squad numbers |
 | Club map points and X accounts | GAA Pitch Finder, CC BY 4.0. **The credit on `/clubs` must stay** |
 | Club founding years, colours, grounds | Wikipedia and club websites |
@@ -85,13 +91,22 @@ louthgaa.ie blocks automated requests, so its pages and photos were read from Wa
 - **Photo rights.** Get permission from Louth GAA, Sportsfile, Ciaran Culligan and other photographers, O'Neills and the sponsors.
 - **Pearse Óg** is missing from the club list. No crest or details were found.
 - **St Nicholas crest** came from the club's X account. Ask the club to confirm it.
+- **Cúchulainn Gaels and Naomh Máirtín crests** are cut at the edge in the only copies found. Ask the clubs for full versions.
 - **Club emails.** Only St Bride's, Geraldines and Lann Léire have one that a source confirmed.
 - **Sign in and Register** open Louth GAA's Clubspot page. The client has not chosen this.
 - **YouTube, LinkedIn and TikTok** accounts were not found. Add them to `socials` in `components/icons.tsx`.
+- **Footer credit** says only "Website by Tonn Digital", as the client asked. Do not add another credit unless the client agrees.
 - **Sponsor form** checks the fields but sends nothing. It needs a backend.
 - **Privacy and Cookies** text describes the mockup and needs the client's own policy.
 - **Fixtures and results** are typed in by hand until the GAA plugin is connected.
 
 ## Change log
 
+- **2026-12-27** Docker setup added.
+- **2026-12-27** All 14 news stories written out in full, with subheadings, a match facts panel and team lists. Hero card text enlarged. Overlapping featured headline fixed.
+- **2026-12-27** St Patrick's crest: the clipped round backdrop was completed, artwork unchanged. Stray line removed from the Westerns crest.
+- **2026-12-27** Top bar removed. Phone layout of the header, hero, latest news and news page rebuilt to match Brentford's phone site.
+- **2026-12-27** Default Next.js favicon replaced with the Louth crest.
+- **2026-12-27** Jersey numbers added to both football squads, cards ordered by number. Players outside those matchday 26s have none.
+- **2026-12-27** Player cards changed to the Shelbourne style the client chose.
 - **2026-12-27** Hero stories slide by themselves. Header rebuilt to the Brentford layout. All sections moved to one width. All pages built with real content and photos. Colours moved to global tokens.
