@@ -27,8 +27,9 @@ After adding a dynamic route, run `pnpm dev` or `pnpm build` once so `PageProps<
 3. **One width everywhere.** Every section uses the `wrap` utility, which lines up with the header (116px each side at 1905px, 32px on phones). Do not put `max-w-*` on a section. Split wide text into columns instead.
 4. **Four cards per row on desktop** for news and squads. Clubs are five on desktop and two on phones, as the client asked.
 5. **Real photos only.** No drawn placeholders, and never name a person in a photo unless the source names them.
-6. **No dead links.** If something has no destination, leave it out.
-7. Read the guide in `node_modules/next/dist/docs/` before using a Next.js API. This version differs from older ones.
+6. **Hero photos at least 1366px wide, ideally 1600px or more.** Page heroes run the full window width, so smaller files look blurry. `images/history/` holds small copies for cards and galleries only.
+7. **No dead links.** If something has no destination, leave it out.
+8. Read the guide in `node_modules/next/dist/docs/` before using a Next.js API. This version differs from older ones.
 
 ## Where things are
 
@@ -84,11 +85,12 @@ louthgaa.ie blocks automated requests, so its pages and photos were read from Wa
 | Club map points and X accounts | GAA Pitch Finder, CC BY 4.0. **The credit on `/clubs` must stay** |
 | Club founding years, colours, grounds | Wikipedia and club websites |
 | History and honours | *The GAA in Louth* by Fr John Mulligan, and Wikipedia |
+| Leinster 2025 hero photos (`images/site/leinster-2025-*.jpg`) | Irish Times (cup lift) and Irish Echo (two players). Found through image search, press photos |
 | Shop photos | O'Neills product pages |
 
 ## To settle before launch
 
-- **Photo rights.** Get permission from Louth GAA, Sportsfile, Ciaran Culligan and other photographers, O'Neills and the sponsors.
+- **Photo rights.** Get permission from Louth GAA, Sportsfile, the Irish Times, the Irish Echo, Ciaran Culligan and other photographers, O'Neills and the sponsors.
 - **Pearse Óg** is missing from the club list. No crest or details were found.
 - **St Nicholas crest** came from the club's X account. Ask the club to confirm it.
 - **Cúchulainn Gaels and Naomh Máirtín crests** are cut at the edge in the only copies found. Ask the clubs for full versions.
@@ -102,6 +104,7 @@ louthgaa.ie blocks automated requests, so its pages and photos were read from Wa
 
 ## Change log
 
+- **2026-12-27** Blurry hero photos on Latest News, Become a Sponsor and Louth GAA through the decades replaced with larger ones.
 - **2026-12-27** Docker setup added.
 - **2026-12-27** All 14 news stories written out in full, with subheadings, a match facts panel and team lists. Hero card text enlarged. Overlapping featured headline fixed.
 - **2026-12-27** St Patrick's crest: the clipped round backdrop was completed, artwork unchanged. Stray line removed from the Westerns crest.

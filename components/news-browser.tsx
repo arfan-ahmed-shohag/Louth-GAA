@@ -50,7 +50,7 @@ export function NewsView({
 
   return (
     <>
-      <PageHero title="Latest News" image="/images/history/2025-crowd.jpg">
+      <PageHero title="Latest News" image="/images/site/leinster-2025-lift.jpg">
         <Pills label="News category" options={options} value={category} onChange={onCategory} />
       </PageHero>
       <section aria-label="Articles" className="py-10 lg:bg-mist lg:py-14">

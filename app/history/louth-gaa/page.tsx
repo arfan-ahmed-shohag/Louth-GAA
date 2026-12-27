@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Louth GAA through the decades" };
 export default function LouthHistoryPage() {
   return (
     <>
-      <PageHero title="Louth GAA through the decades" image="/images/history/2025-cup.jpg" />
+      <PageHero title="Louth GAA through the decades" image="/images/site/leinster-2025-players.jpg" />
       <section aria-label="Timeline" className="bg-mist py-12 lg:py-16">
         <div className="wrap space-y-4">
           {eras.map((era, i) => (
