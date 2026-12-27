@@ -71,7 +71,7 @@ async function Squad({ params }: Props) {
   const team = await getTeam(params);
   return (
     <>
-      <PageHero title={team.name} image={team.hero} crest="/crests/louth-white.png" />
+      <PageHero title={team.name} image={team.hero} focus={team.heroFocus} crest="/crests/louth-white.png" />
       <section aria-labelledby="squad" className="bg-mist py-12 lg:py-16">
         <div className="wrap">
           <h2 id="squad" className="heading text-3xl lg:text-4xl">

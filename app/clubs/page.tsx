@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Clubs" };
 export default function ClubsPage() {
   return (
     <>
-      <PageHero title="Clubs" image="/images/news/semi-goalmouth.jpg" />
+      <PageHero title="Clubs" image="/images/news/moninne.jpg" focus={27} />
       <section aria-label="Club directory" className="bg-mist py-10 lg:py-14">
         <div className="wrap">
           <ClubDirectory />

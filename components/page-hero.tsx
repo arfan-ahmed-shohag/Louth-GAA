@@ -4,11 +4,14 @@ import type { ReactNode } from "react";
 export function PageHero({
   title,
   image,
+  focus = 30,
   crest,
   children,
 }: {
   title: string;
   image: string;
+  /** Which part of the photo stays in view: 0 is the top, 100 the bottom. */
+  focus?: number;
   crest?: string;
   children?: ReactNode;
 }) {
@@ -20,7 +23,9 @@ export function PageHero({
         fill
         sizes="100vw"
         loading="eager"
-        className="-z-20 object-cover object-[50%_30%]"
+        fetchPriority="high"
+        style={{ objectPosition: `50% ${focus}%` }}
+        className="-z-20 object-cover"
       />
       <div className="absolute inset-0 -z-10 bg-linear-to-t from-night/90 via-night/45 to-night/15" />
       <div className="wrap py-10 lg:py-14">

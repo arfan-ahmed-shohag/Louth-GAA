@@ -13,6 +13,8 @@ export type Team = {
   image: string;
   /** Photo behind the squad page title. */
   hero: string;
+  /** Keeps heads in view, see `focus` in PageHero. */
+  heroFocus: number;
   season: string;
   management: string;
   players: Player[];
@@ -39,6 +41,7 @@ export const teams: Team[] = [
     name: "Senior Football",
     image: "/images/news/mayo-semi-final.jpg",
     hero: "/images/site/croke-park.jpg",
+    heroFocus: 5,
     season: "2026 championship panel",
     management: "Manager: Gavin Devlin. Assistant manager: Peter Dooley.",
     players: [
@@ -83,6 +86,7 @@ export const teams: Team[] = [
     name: "Senior Hurling",
     image: "/images/news/nicky-rackard.jpg",
     hero: "/images/news/fermanagh-league.jpg",
+    heroFocus: 12,
     season: "2026 Nicky Rackard Cup panel",
     management: "Management: Paddy McArdle, Diarmuid Murphy, Derek Dunne and Ger Flanagan.",
     players: [
@@ -119,6 +123,7 @@ export const teams: Team[] = [
     name: "U20 Football",
     image: "/images/news/u20-final.jpg",
     hero: "/images/news/u20-final.jpg",
+    heroFocus: 8,
     season: "2026 championship panel",
     management: "Manager: Fergal Reel.",
     players: [

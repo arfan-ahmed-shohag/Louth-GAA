@@ -10,7 +10,7 @@ const link = "break-all underline hover:text-brand";
 export default function ContactPage() {
   return (
     <>
-      <PageHero title="Contact" image="/images/site/darver.jpg" />
+      <PageHero title="Contact" image="/images/site/darver.jpg" focus={60} />
       <section aria-label="Contact details" className="bg-mist py-12 lg:py-16">
         <div className="wrap grid gap-6 md:grid-cols-3">
           <div className={card}>

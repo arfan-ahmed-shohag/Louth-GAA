@@ -11,7 +11,7 @@ const title = "heading text-center text-3xl lg:text-4xl";
 export default function PartnersPage() {
   return (
     <>
-      <PageHero title="Partners & Sponsors" image="/images/site/bus.jpg">
+      <PageHero title="Partners & Sponsors" image="/images/site/bus.jpg" focus={55}>
         <ButtonLink href="/become-a-sponsor">Become a Sponsor</ButtonLink>
       </PageHero>
       <section aria-labelledby="sponsors" className="py-14 lg:py-20">
