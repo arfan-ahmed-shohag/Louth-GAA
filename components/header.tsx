@@ -19,7 +19,9 @@ import {
 import { TeamCards } from "./team-cards";
 
 const iconButton =
-  "grid size-11 place-items-center text-ink transition-colors hover:text-brand";
+  "grid size-12 place-items-center text-ink transition-colors hover:text-brand lg:size-11";
+
+const drawerLink = "heading flex h-14 items-center text-xl";
 
 const searchable = [
   ...nav.filter((i) => !i.external).map((i) => ({ ...i, type: "Page" })),
@@ -47,7 +49,7 @@ function BarLink({ item }: { item: NavItem }) {
   );
 }
 
-/** Dark bar, white menu and red next-match bar. Only the menu sticks. */
+/** White menu and red next-match bar. The menu sticks on desktop only, as on the reference. */
 export function Header() {
   const pathname = usePathname();
   const [panel, setPanel] = useState<"teams" | "search" | null>(null);
@@ -90,37 +92,19 @@ export function Header() {
 
   return (
     <>
-    <div className="on-dark hidden bg-night text-xs font-bold tracking-wider text-white uppercase lg:block">
-      <div className="wrap flex h-9 items-center justify-between">
-        <ul className="flex gap-8">
-          {topLinks.map((item) => (
-            <li key={item.label}>
-              <BarLink item={item} />
-            </li>
-          ))}
-        </ul>
-        <ul className="flex divide-x divide-white/80">
-          {accountLinks.map((item) => (
-            <li key={item.label} className="px-4 last:pr-0">
-              <BarLink item={item} />
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
     <header
       ref={header}
       onMouseLeave={() => setPanel((p) => (p === "teams" ? null : p))}
-      className="sticky top-0 z-40 bg-white"
+      className="relative z-40 bg-white lg:sticky lg:top-0"
     >
-      <div className="wrap flex h-18 items-center justify-between gap-6 lg:grid lg:h-22 lg:grid-cols-[1fr_auto_1fr]">
+      <div className="wrap flex h-15 items-center justify-between gap-6 lg:grid lg:h-22 lg:grid-cols-[1fr_auto_1fr]">
         <Link href="/" onClick={close} className="shrink-0 justify-self-start">
           <Image
             src="/crests/louth.png"
             alt="Louth GAA home"
             width={287}
             height={315}
-            className="h-13 w-auto lg:h-18"
+            className="h-12 w-auto lg:h-18"
             loading="eager"
           />
         </Link>
@@ -186,7 +170,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="-mr-2.5 flex shrink-0 justify-self-end">
+        <div className="flex shrink-0 divide-x divide-ink/20 justify-self-end lg:-mr-2.5 lg:divide-x-0">
           <button
             type="button"
             aria-label={panel === "search" ? "Close search" : "Search"}
@@ -274,14 +258,14 @@ export function Header() {
         }}
         className="on-dark mr-0 ml-auto h-dvh max-h-none w-full max-w-md bg-linear-to-b from-brand-dark to-brand-deep text-white backdrop:bg-night/70"
       >
-        <div className="flex min-h-full flex-col px-6 pb-10">
-          <div className="flex h-18 items-center justify-between lg:h-22">
+        <div className="flex min-h-full flex-col px-8 pb-10">
+          <div className="flex h-18 items-center justify-end lg:h-22 lg:justify-between">
             <Image
               src="/crests/louth-white.png"
               alt=""
               width={287}
               height={315}
-              className="h-12 w-auto"
+              className="hidden h-12 w-auto lg:block"
             />
             <button
               type="button"
@@ -301,20 +285,21 @@ export function Header() {
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="heading flex items-center gap-3 py-4 text-2xl"
+                      className={drawerLink}
                     >
                       {item.label}
-                      <ExternalIcon />
                       <span className="sr-only">(opens in a new tab)</span>
+                      <ExternalIcon className="ml-auto size-4" />
                     </a>
                   ) : (
                     <Link
                       href={item.href}
                       onClick={() => drawer.current?.close()}
                       aria-current={isActive(item.href) ? "page" : undefined}
-                      className="heading block py-4 text-2xl"
+                      className={drawerLink}
                     >
                       {item.label}
+                      <ArrowRight className="ml-auto size-4" />
                     </Link>
                   )}
                   {item.href === "/teams" && (
@@ -348,23 +333,29 @@ export function Header() {
       </dialog>
     </header>
     <div className="on-dark match-bar text-white">
-      <div className="wrap flex h-14 items-center justify-between gap-4 text-sm font-bold tracking-wide uppercase">
-        <div className="flex min-w-0 items-center gap-4 lg:gap-9">
-          <span className="hidden sm:block">Next match</span>
-          <Image src={crestFor(opponent)} alt="" width={80} height={80} className="size-10 object-contain" />
-          <span className="text-base">
-            <span className="sr-only sm:hidden">Next match: </span>
-            {opponent} ({nextMatch.home === "Louth" ? "H" : "A"})
-          </span>
-        </div>
-        <div className="flex h-8 items-center divide-x divide-white/80">
-          <p className="hidden gap-4 pr-8 md:flex">
-            <span>Senior football</span>
-            <time dateTime={nextMatch.dateTime}>
+      <div className="wrap flex flex-wrap items-center justify-between gap-x-4 pt-3 pb-2 text-sm font-bold tracking-wide uppercase lg:h-14 lg:flex-nowrap lg:py-0">
+        <div className="flex w-full min-w-0 items-center gap-1 lg:w-auto lg:gap-9">
+          <span className="hidden lg:block">Next match</span>
+          <Image src={crestFor(opponent)} alt="" width={80} height={80} className="size-10 shrink-0 object-contain" />
+          <div className="min-w-0 flex-1">
+            <div className="flex justify-between gap-3 leading-5">
+              <p className="text-base leading-5">
+                <span className="sr-only lg:hidden">Next match: </span>
+                {opponent} ({nextMatch.home === "Louth" ? "H" : "A"})
+              </p>
+              <p className="shrink-0 lg:hidden">Senior football</p>
+            </div>
+            <time dateTime={nextMatch.dateTime} className="mt-1 block leading-5 lg:hidden">
               {nextMatch.time} {formatShortDate(nextMatch.dateTime)}
             </time>
-          </p>
-          <Link href="/fixtures-results" className="flex h-full items-center gap-2 hover:underline md:pl-8">
+          </div>
+        </div>
+        <p className="hidden lg:ml-auto lg:block">Senior football</p>
+        <time dateTime={nextMatch.dateTime} className="hidden lg:block">
+          {nextMatch.time} {formatShortDate(nextMatch.dateTime)}
+        </time>
+        <div className="mt-2 w-full border-t border-white/80 pt-2 lg:mt-0 lg:ml-4 lg:w-auto lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+          <Link href="/fixtures-results" className="inline-flex h-8 items-center gap-2 hover:underline">
             Match centre
             <ArrowRight className="size-4" />
           </Link>

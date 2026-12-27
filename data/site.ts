@@ -15,7 +15,7 @@ export const nav: NavItem[] = [
 
 export const TICKETS_URL = "https://member.clubspot.app/club/louth-gaa/events";
 
-/** Slim dark bar above the main menu. */
+/** Extra links at the bottom of the side menu. */
 export const topLinks: NavItem[] = [
   { label: "LúTV", href: "https://clubber.ie/", external: true },
   { label: "Tickets", href: TICKETS_URL, external: true },
