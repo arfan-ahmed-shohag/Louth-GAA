@@ -8,6 +8,9 @@ import { articles, formatNewsDate } from "@/data/news";
 
 type Props = PageProps<"/news/[slug]">;
 
+/** Stops a score such as 0-15 from splitting over two lines. */
+const keepScores = (text: string) => text.replace(/(\d)-(?=\d)/g, "$1\u2060-\u2060");
+
 export function generateStaticParams() {
   return articles.map(({ id }) => ({ slug: id }));
 }
@@ -55,11 +58,33 @@ async function ArticleBody({ params }: Props) {
           <figcaption className="mt-2 text-sm text-muted">{article.caption}</figcaption>
         </figure>
         <div className="mt-10 grid gap-6 text-lg leading-relaxed lg:grid-cols-[1fr_2fr] lg:gap-14">
-          <p className="text-xl font-bold lg:text-2xl">{article.summary}</p>
+          <div>
+            <p className="text-xl leading-snug font-bold lg:text-2xl">{keepScores(article.summary)}</p>
+            <dl className="mt-8 border-t-4 border-brand bg-mist px-6 py-2 text-base">
+              {article.facts.map(([label, value]) => (
+                <div key={label} className="border-b border-line py-4 last:border-0">
+                  <dt className="text-sm text-muted">{label}</dt>
+                  <dd className="mt-1 leading-snug font-semibold">{keepScores(value)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
           <div className="space-y-6">
-            {article.body.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
+            {article.body.map((part) =>
+              typeof part === "string" ? (
+                <p key={part}>{keepScores(part)}</p>
+              ) : (
+                <h2 key={part.heading} className="pt-3 text-2xl leading-snug font-bold">
+                  {part.heading}
+                </h2>
+              ),
+            )}
+            {article.lineup && (
+              <div className="border-t border-line pt-6 text-base">
+                <h2 className="text-lg font-bold">Louth team</h2>
+                <p className="mt-2">{article.lineup}</p>
+              </div>
+            )}
           </div>
         </div>
       </article>
