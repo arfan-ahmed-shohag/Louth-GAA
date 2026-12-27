@@ -1,0 +1,7 @@
+services:
+  web:
+    build: .
+    ports:
+      # Set PORT to use another port, for example when `pnpm dev` holds 3000.
+      - "${PORT:-3000}:3000"
+    restart: unless-stopped
