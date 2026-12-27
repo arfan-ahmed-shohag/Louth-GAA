@@ -27,7 +27,7 @@ After adding a dynamic route, run `pnpm dev` or `pnpm build` once so `PageProps<
 3. **One width everywhere.** Every section uses the `wrap` utility, which lines up with the header (116px each side at 1905px, 32px on phones). Do not put `max-w-*` on a section. Split wide text into columns instead.
 4. **Four cards per row on desktop** for news and squads. Clubs are five on desktop and two on phones, as the client asked.
 5. **Real photos only.** No drawn placeholders, and never name a person in a photo unless the source names them.
-6. **Hero photos at least 1366px wide, ideally 1600px or more.** Page heroes run the full window width, so smaller files look blurry. `images/history/` holds small copies for cards and galleries only.
+6. **Hero photos at least 1366px wide, ideally 1600px or more.** Page heroes run the full window width, so smaller files look blurry. Set `focus` on `PageHero` (0 top, 100 bottom) so heads are not cut off. `images/history/` holds small copies for cards and galleries only.
 7. **No dead links.** If something has no destination, leave it out.
 8. Read the guide in `node_modules/next/dist/docs/` before using a Next.js API. This version differs from older ones.
 
@@ -42,6 +42,7 @@ After adding a dynamic route, run `pnpm dev` or `pnpm build` once so `PageProps<
 | `components/home/` | Homepage sections. The hero moves to the next story every 6 seconds (`--animate-story` in `globals.css`). On phones it shows one card and swipes |
 | `components/back-to-top.tsx` | Floating button, phones only |
 | `components/page-hero.tsx` | Photo and title at the top of inner pages |
+| `scripts/optimize-images.mjs`, `lib/image-loader.ts`, `lib/image-widths.mjs` | `pnpm build` first makes a WebP copy of every photo and crest in every width, in `public/optimized/` (not in git). The server never resizes images, because that took up to 11 seconds on Render. Add photos as normal `.jpg` or `.png` files in `public/images`, `crests` or `partners`; a new folder must be added to the script and to `next.config.ts`. Always build with `pnpm build`, not `next build` |
 | `components/match-row.tsx` | One fixture or result |
 | `components/news-browser.tsx`, `match-browser.tsx`, `club-directory.tsx` | Filters, tabs, club popup |
 | `Dockerfile`, `compose.yaml` | Production image. `BUILD_STANDALONE` switches on standalone output in `next.config.ts`, only in Docker |
@@ -100,10 +101,12 @@ louthgaa.ie blocks automated requests, so its pages and photos were read from Wa
 - **Footer credit** says only "Website by Tonn Digital", as the client asked. Do not add another credit unless the client agrees.
 - **Sponsor form** checks the fields but sends nothing. It needs a backend.
 - **Privacy and Cookies** text describes the mockup and needs the client's own policy.
-- **Fixtures and results** are typed in by hand until the GAA plugin is connected.
+- **The final site will be built in WordPress.** This Next.js project is the design mockup, so do not build live integrations here.
+- **Fixtures and results** are typed in by hand in this mockup. On the WordPress site they can come from the GAA's official Foireann Open Data API (`https://api.foireann.ie/open-data/`, guide: https://gmssupport.zendesk.com/hc/en-gb/articles/14473705878812). A Louth GAA administrator on the executive committee must request the key from Foireann Support. Keys only show the units they are approved for, so ask that it covers inter-county and club matches. Not confirmed yet: whether this is the "plugin" the client mentioned.
 
 ## Change log
 
+- **2026-12-27** Images are now made in all sizes at build time, for faster loading. New photo on Clubs. Page heroes reframed so heads and lettering are not cut off.
 - **2026-12-27** Blurry hero photos on Latest News, Become a Sponsor and Louth GAA through the decades replaced with larger ones.
 - **2026-12-27** Docker setup added.
 - **2026-12-27** All 14 news stories written out in full, with subheadings, a match facts panel and team lists. Hero card text enlarged. Overlapping featured headline fixed.
