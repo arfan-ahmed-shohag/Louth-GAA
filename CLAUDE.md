@@ -52,7 +52,7 @@ After adding a dynamic route, run `pnpm dev` or `pnpm build` once so `PageProps<
 | `Dockerfile`, `compose.yaml` | Production image. `BUILD_STANDALONE` switches on standalone output in `next.config.ts`, only in Docker |
 | `data/site.ts` | Menus, footer, contact details, resources |
 | `data/news.ts` | Articles: `summary`, `facts` (side panel), `body` (paragraphs and `{ heading }`), optional `lineup`. Use only facts a report gives, and never invent quotes. `featured: true` puts one in the homepage hero, and `phoneFocus` centres its player on phones and `phoneZoom` trims empty space above |
-| `data/fixtures.ts` | Fixtures, results, tables, crest lookup. The first fixture feeds the next-match bar |
+| `data/fixtures.ts` | Fixtures, results, tables, crest lookup. `fixtures` holds Louth matches only, in date order. The first feeds the next-match bar and the first four show on the homepage |
 | `data/teams.ts`, `clubs.ts`, `partners.ts`, `history.ts` | Squads, clubs, sponsors, history and honours |
 
 Pages: `/`, `/news`, `/news/[slug]`, `/fixtures-results`, `/teams`, `/teams/[slug]`, `/clubs`, `/partners`, `/become-a-sponsor`, `/history`, `/history/louth-gaa`, `/history/roll-of-honour`, `/contact`, `/resources`, `/privacy`, `/cookies`.
@@ -79,7 +79,7 @@ louthgaa.ie blocks automated requests, so its pages and photos were read from Wa
 
 | Content | Source |
 |---|---|
-| Fixtures | Client brief |
+| Fixtures | Louth’s seven 2027 league matches, as published on 24 November 2026: the42.ie, balls.ie and Irish Examiner, which all agree. The brief’s sample list was mostly Dublin matches, replaced on request |
 | News, results, sponsor list and logos | louthgaa.ie |
 | News wording | Written for this site from those reports |
 | Senior football squad and headshots | @officiallouthgaa on Instagram, 2026 panel post (photos: Sportsfile) |
@@ -110,6 +110,7 @@ louthgaa.ie blocks automated requests, so its pages and photos were read from Wa
 
 ## Change log
 
+- **2026-12-27** Dublin fixtures replaced with Louth’s own 2027 league fixtures. Down crest added.
 - **2026-12-27** Other pages and their photos are fetched in the background. Blurred previews added. Fewer fonts loaded up front.
 - **2026-12-27** Images are now made in all sizes at build time, for faster loading. New photo on Clubs. Eleven photos saved again from their larger originals. Page heroes reframed so heads and lettering are not cut off.
 - **2026-12-27** Blurry hero photos on Latest News, Become a Sponsor and Louth GAA through the decades replaced with larger ones.

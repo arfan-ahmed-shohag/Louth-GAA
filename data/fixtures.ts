@@ -23,7 +23,7 @@ export type Match = {
 };
 
 const counties = [
-  "Louth", "Armagh", "Cavan", "Cork", "Derry", "Donegal", "Dublin", "Fermanagh",
+  "Louth", "Armagh", "Cavan", "Cork", "Derry", "Donegal", "Down", "Dublin", "Fermanagh",
   "Kildare", "Mayo", "Meath", "Monaghan", "Offaly", "Roscommon", "Sligo",
   "Tyrone", "Westmeath", "Wexford", "Wicklow",
 ];
@@ -37,47 +37,81 @@ export const crestFor = (team: string) => crests[team] ?? "/crests/louth.png";
 
 const league = {
   code: "football",
-  competition: "Allianz National Football League",
+  competition: "Allianz National Football League, Division 2",
   grade: "Senior",
 } as const;
 
-/** From the client's brief. To be replaced by the GAA plugin. */
+/** Louth's 2027 league matches, in date order. Sources are listed in CLAUDE.md. */
 export const fixtures = [
   {
     id: "louth-dublin",
     dateTime: "2027-01-23T14:30",
     time: "14:30",
     ...league,
+    round: "Round 1",
     home: "Louth",
     away: "Dublin",
-    venue: "Inniskeen",
+    venue: "Páirc Grattan, Inniskeen",
   },
   {
-    id: "dublin-monaghan",
-    dateTime: "2027-01-30T19:00",
-    time: "19:00",
-    ...league,
-    home: "Dublin",
-    away: "Monaghan",
-    venue: "Croke Park",
-  },
-  {
-    id: "dublin-wexford",
-    dateTime: "2027-02-13T18:00",
+    id: "tyrone-louth",
+    dateTime: "2027-01-30T18:00",
     time: "18:00",
     ...league,
-    home: "Dublin",
-    away: "Wexford",
-    venue: "Parnell Park",
+    round: "Round 2",
+    home: "Tyrone",
+    away: "Louth",
+    venue: "O’Neills Healy Park, Omagh",
   },
   {
-    id: "derry-dublin",
-    dateTime: "2027-02-20T17:00",
-    time: "17:00",
+    id: "louth-down",
+    dateTime: "2027-02-14T14:00",
+    time: "14:00",
     ...league,
+    round: "Round 3",
+    home: "Louth",
+    away: "Down",
+    venue: "DEFY Páirc Mhuire, Ardee",
+  },
+  {
+    id: "louth-wexford",
+    dateTime: "2027-02-20T14:30",
+    time: "14:30",
+    ...league,
+    round: "Round 4",
+    home: "Louth",
+    away: "Wexford",
+    venue: "DEFY Páirc Mhuire, Ardee",
+  },
+  {
+    id: "monaghan-louth",
+    dateTime: "2027-02-28T14:00",
+    time: "14:00",
+    ...league,
+    round: "Round 5",
+    home: "Monaghan",
+    away: "Louth",
+    venue: "St Tiernach’s Park, Clones",
+  },
+  {
+    id: "louth-cavan",
+    dateTime: "2027-03-14T14:00",
+    time: "14:00",
+    ...league,
+    round: "Round 6",
+    home: "Louth",
+    away: "Cavan",
+    venue: "DEFY Páirc Mhuire, Ardee",
+  },
+  {
+    id: "derry-louth",
+    dateTime: "2027-03-21T13:30",
+    time: "13:30",
+    ...league,
+    round: "Round 7",
     home: "Derry",
-    away: "Dublin",
-    venue: "Find Insurance Celtic Park",
+    away: "Louth",
+    venue: "Find Insurance Owenbeg, Derry",
   },
 ] satisfies Match[];
 

@@ -23,7 +23,7 @@ export function UpcomingMatches() {
           </Link>
         </div>
         <ul className="mt-8 space-y-9">
-          {fixtures.map((f) => (
+          {fixtures.slice(0, 4).map((f) => (
             <li key={f.id}>
               <MatchRow match={f} />
             </li>
