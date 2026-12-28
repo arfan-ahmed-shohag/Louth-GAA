@@ -118,7 +118,7 @@ export function NewsView({
                   </div>
                   <div className="pt-4 lg:p-6">
                     <p className="text-xs font-bold tracking-wide text-brand uppercase lg:text-sm lg:tracking-normal lg:normal-case">{a.category}</p>
-                    <h2 className={i === 0 ? "mt-2 text-base leading-5 font-bold uppercase lg:heading lg:text-4xl lg:font-normal" : "mt-2 text-base leading-5 font-bold lg:text-xl lg:leading-snug lg:text-balance"}>
+                    <h2 className={i === 0 ? "mt-2 text-base leading-5 font-bold uppercase lg:heading lg:text-4xl lg:leading-[1.25] lg:font-normal" : "mt-2 text-base leading-5 font-bold lg:text-xl lg:leading-snug lg:text-balance"}>
                       <Link href={`/news/${a.id}`} className="after:absolute after:inset-0 group-hover:text-brand">
                         {a.title}
                       </Link>
